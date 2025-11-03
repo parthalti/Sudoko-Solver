@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudoku Solver | Backtracking Visualizer</title>
+  <meta name="description" content="Watch Sudoku being solved using backtracking algorithm in real time" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Sudoku Solver</h1>
+
+  <div class="container">
+    <div class="board-container">
+      <div id="sudoku-board" class="sudoku-grid"></div>
+    </div>
+    <div class="controls">
+      <button class="btn btn-primary" onclick="startSolving()">▶ Start Solving</button>
+      <button class="btn btn-secondary" onclick="pauseSolving()">Pause</button>
+      <button class="btn btn-secondary" onclick="resetPuzzle()"> Reset</button>
+      <button class="btn btn-secondary" onclick="generateRandom()"> Random Puzzle</button>
+
+      <label>Speed: <span id="speed-label">50</span> ms</label>
+      <input type="range" min="10" max="500" value="50" class="slider" oninput="updateSpeed(this.value)" />
+
+      <div class="stats">
+        <div class="stat">
+          <div>Steps</div>
+          <div class="stat-value" id="steps">0</div>
+        </div>
+        <div class="stat">
+          <div>Backtracks</div>
+          <div class="stat-value" id="backtracks">0</div>
+        </div>
+        <div class="stat">
+          <div>Time (s)</div>
+          <div class="stat-value" id="time">0.0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
